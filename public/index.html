@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Camera QA - Detector de Questões Técnicas com PTZ">
+    <title>Camera QA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Camera QA</h1>
+            <div class="status" id="status">Aguardando configuração...</div>
+        </header>
+
+        <!-- Config Section -->
+        <section class="config-section" id="configSection">
+            <h2>Configuração da Câmera</h2>
+            
+            <div class="form-group">
+                <label for="cameraIp">IP da Câmera:</label>
+                <input type="text" id="cameraIp" placeholder="192.168.1.100:8080" autocomplete="off">
+            </div>
+            
+            <div class="form-group optional">
+                <label for="cameraUser">Usuário (opcional):</label>
+                <input type="text" id="cameraUser" placeholder="admin" autocomplete="off">
+            </div>
+            
+            <div class="form-group optional">
+                <label for="cameraPass">Senha (opcional):</label>
+                <input type="password" id="cameraPass" placeholder="senha" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="cameraType">Tipo de Câmera:</label>
+                <select id="cameraType">
+                    <option value="auto">Auto-detectar</option>
+                    <option value="ipwebcam">📱 IP Webcam (Android)</option>
+                    <option value="dahua">Dahua</option>
+                    <option value="hikvision">Hikvision</option>
+                    <option value="foscam">Foscam</option>
+                    <option value="generic">Genérica/ONVIF</option>
+                </select>
+                <small class="hint">Use "IP Webcam" para celular Android com app IP Webcam</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="captureInterval">Intervalo (segundos):</label>
+                <input type="number" id="captureInterval" value="10" min="5" max="300">
+            </div>
+            
+            <button class="btn-primary" id="saveConfig">Salvar Configuração</button>
+        </section>
+
+        <!-- Main Display -->
+        <section class="main-display" id="mainDisplay" style="display: none;">
+            
+            <!-- PTZ Controls -->
+            <div class="ptz-section">
+                <div class="ptz-label">Controles de Zoom</div>
+                <div class="ptz-controls">
+                    <button class="btn-ptz btn-zoom-out" id="zoomOut" title="Zoom Out (-)">
+                        <span class="ptz-icon">−</span>
+                        <span class="ptz-text">ZOOM OUT</span>
+                    </button>
+                    <div class="zoom-level" id="zoomLevel">
+                        <span class="zoom-label" id="zoomTypeLabel">ZOOM</span>
+                        <span class="zoom-value" id="zoomValue">0</span>
+                        <span class="zoom-type" id="zoomType"></span>
+                    </div>
+                    <button class="btn-ptz btn-zoom-in" id="zoomIn" title="Zoom In (+)">
+                        <span class="ptz-icon">+</span>
+                        <span class="ptz-text">ZOOM IN</span>
+                    </button>
+                </div>
+                <div class="ptz-status" id="ptzStatus">Pronto</div>
+            </div>
+
+            <!-- Timer -->
+            <div class="timer-section">
+                <div class="timer-label">Próxima captura em:</div>
+                <div class="timer-value" id="timerValue">10s</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Frame Display -->
+            <div class="frame-section">
+                <div class="frame-label">Último Frame Capturado:</div>
+                <div class="frame-container" id="frameContainer">
+                    <div class="no-frame">Aguardando captura...</div>
+                </div>
+            </div>
+
+            <!-- Result Display -->
+            <div class="result-section" id="resultSection">
+                <div class="result-label">Resultado da Análise:</div>
+                <div class="result-display" id="resultDisplay">
+                    <div class="waiting">Aguardando...</div>
+                </div>
+            </div>
+
+            <!-- Manual Capture -->
+            <button class="btn-capture" id="manualCapture">Capturar Agora</button>
+            
+            <!-- Toggle Config -->
+            <button class="btn-secondary" id="toggleConfig">Mostrar/Esconder Configuração</button>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

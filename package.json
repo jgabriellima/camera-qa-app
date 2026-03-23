@@ -1,0 +1,37 @@
+{
+  "name": "camera-qa-app",
+  "version": "1.0.0",
+  "description": "Aplicação para capturar frames de câmera IP e analisar questões técnicas com GPT-4 Vision",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node -r dotenv/config server.js",
+    "test": "node test-server.js",
+    "test:api": "node test-server.js"
+  },
+  "keywords": [
+    "camera",
+    "ip-camera",
+    "gpt-4",
+    "vision",
+    "ocr",
+    "kindle",
+    "quiz",
+    "detector"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "node-cron": "^4.2.1",
+    "sharp": "^0.34.5"
+  }
+}

@@ -1,0 +1,15 @@
+[phases.build]
+cmds = [
+    "npm install",
+    "npm rebuild sharp"
+]
+
+[phases.setup]
+nixPkgs = [
+    "nodejs_20",
+    "npm",
+    "vips"  # Required for sharp image processing
+]
+
+[start]
+cmd = "node server.js"
